@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+option csharp_namespace = "UserService.Protos";
+
+service UserService {
+  rpc GetUser (UserRequest) returns (UserReply);
+  rpc CreateUser (CreateUserRequest) returns (UserReply);
+  rpc UpdateUser (UpdateUserRequest) returns (UserReply);
+  rpc DeleteUser (UserRequest) returns (DeleteUserReply);
+}
+
+message UserRequest {
+  string id = 1;
+}
+
+message CreateUserRequest {
+  string name = 1;
+}
+
+message UpdateUserRequest {
+  string id = 1;
+  string name = 2;
+}
+
+message UserReply {
+  string id = 1;
+  string name = 2;
+}
+
+message DeleteUserReply {
+  bool success = 1;
+}
